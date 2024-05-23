@@ -1,0 +1,14 @@
+bcachefs
+
+--- a/lib/utilities.c
++++ b/lib/utilities.c
+@@ -762,6 +762,9 @@
+ }
+ 
+ static bool fs_supports_reflinks(char *fstype, char *mountpoint) {
++    if(strcmp(fstype, "bcachefs") == 0) {
++        return true;
++    }
+     if(strcmp(fstype, "btrfs") == 0) {
+         return true;
+     }

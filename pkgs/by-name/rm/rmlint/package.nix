@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     # pass through NIX_* environment variables to scons.
     ./scons-nix-env.patch
+    ./bcachefs.patch
   ];
 
   nativeBuildInputs = [
